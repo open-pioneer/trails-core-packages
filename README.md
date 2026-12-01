@@ -7,7 +7,7 @@ Core packages of the Open Pioneer Trails client framework.
 
 - Samples: [latest](https://open-pioneer.github.io/trails-demo/core-packages/latest) | [dev](https://open-pioneer.github.io/trails-demo/core-packages/dev)
 - API Documentation: [latest](https://open-pioneer.github.io/trails-demo/core-packages/latest/docs) | [dev](https://open-pioneer.github.io/trails-demo/core-packages/dev/docs)
-- [User manual](https://github.com/open-pioneer/trails-starter/tree/main/docs)
+- [User manual](https://open-pioneer.dev/trails-docs/)
 
 ## Getting started
 
