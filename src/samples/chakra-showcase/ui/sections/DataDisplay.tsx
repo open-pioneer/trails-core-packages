@@ -98,7 +98,7 @@ export function DataDisplay() {
             </Presenter>
 
             <Presenter title="Clipboard" link="https://chakra-ui.com/docs/components/clipboard">
-                <Clipboard.Root value="https://github.com/open-pioneer/trails-starter">
+                <Clipboard.Root value="https://open-pioneer.dev/trails-docs/">
                     <Clipboard.Trigger asChild>
                         <IconButton variant="surface" size="xs">
                             <Clipboard.Indicator />
@@ -154,7 +154,7 @@ export function DataDisplay() {
             </Presenter>
 
             <Presenter title="QR Code" link="https://chakra-ui.com/docs/components/qr-code">
-                <QrCode.Root value="https://github.com/open-pioneer/trails-starter">
+                <QrCode.Root value="https://open-pioneer.dev/trails-docs/">
                     <QrCode.Frame>
                         <QrCode.Pattern />
                     </QrCode.Frame>

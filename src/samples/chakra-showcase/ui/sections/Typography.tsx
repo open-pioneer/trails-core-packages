@@ -142,7 +142,7 @@ export function Typography() {
             <Presenter title="Link" link="https://chakra-ui.com/docs/components/link">
                 <Text>
                     This is a link to the{" "}
-                    <Link href="https://github.com/open-pioneer/trails-starter/tree/main/docs">
+                    <Link href="https://open-pioneer.dev/trails-docs/">
                         Open Pioneer Trails documentation.
                     </Link>
                 </Text>
@@ -161,7 +161,7 @@ export function Typography() {
                     _hover={{ shadow: "md" }}
                 >
                     <Heading size="md" marginBottom="2">
-                        <LinkOverlay href="https://github.com/open-pioneer/trails-starter/tree/main/docs">
+                        <LinkOverlay href="https://open-pioneer.dev/trails-docs/">
                             LinkOverlay Example
                         </LinkOverlay>
                     </Heading>
