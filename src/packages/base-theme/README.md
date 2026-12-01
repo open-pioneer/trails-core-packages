@@ -12,7 +12,7 @@ When using this theme, the `trails` color scheme becomes the default color schem
 
 It is possible to override the theme by implementing an own theme extension.
 In particular, it is possible to override the `trails` color scheme.
-For an explanation how to override the theme, refer to ["How to theme an app" Tutorial](https://github.com/open-pioneer/trails-starter/blob/main/docs/tutorials/HowToThemeAnApp.md).
+For an explanation how to override the theme, refer to the ["How to theme an app" tutorial](https://open-pioneer.dev/trails-docs/tutorials/HowToThemeAnApp/).
 
 ## License
 

@@ -8,9 +8,10 @@ How the agent workflow skills should read, and add to, the domain documentation 
   It defines the vocabulary the project uses for its own concepts.
 - **`docs/adr/`** contains the architecture decision records.
   Read the ones that touch the area you are about to change.
-- **`docs/` in https://github.com/open-pioneer/trails-starter** is the framework's user manual, fetched from GitHub.
-  Its `Glossary.md` is the user-facing vocabulary, which `CONTEXT.md` agrees with and extends, and its `reference/` and
-  `internals/` directories describe the package format, the services and the service layer.
+- **https://open-pioneer.dev/trails-docs/** is the framework's user manual.
+  Its `Glossary` page is the user-facing vocabulary, which `CONTEXT.md` agrees with and extends, and its `reference/`
+  section describes the package format and the services.
+- **[`docs/internals/`](../internals/)** describes the service layer, the React integration and the build process.
 
 This repository uses the single-context layout: one `CONTEXT.md` at the root and one `docs/adr/` directory.
 There is no `CONTEXT-MAP.md` and there are no per-package `CONTEXT.md` files.

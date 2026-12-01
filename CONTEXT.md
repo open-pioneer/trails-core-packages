@@ -7,7 +7,7 @@ packages provide services and UI building blocks on top of it.
 This document defines the words the project uses for its own concepts.
 Where two words exist for the same thing, the preferred one is defined and the rejected ones are listed under _Avoid_.
 Use the preferred term in code, in commit messages, in issues, and in documentation.
-The framework's user-facing glossary is `docs/Glossary.md` in https://github.com/open-pioneer/trails-starter.
+The framework's user-facing glossary is [Glossary](https://open-pioneer.dev/trails-docs/Glossary/) on the Trails docs website.
 The definitions here agree with it and add the words that only matter inside the runtime.
 
 The _Avoid_ lists govern the names we choose for our own concepts.

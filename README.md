@@ -34,7 +34,7 @@ $ pnpm test
 $ pnpm test ./src/packages/core
 ```
 
-For more details, consult the starter project's [Repository Guide](https://github.com/open-pioneer/trails-starter/blob/main/docs/RepositoryGuide.md).
+For more details, consult the [Repository Guide](https://open-pioneer.dev/trails-docs/RepositoryGuide/).
 
 ## Branches
 

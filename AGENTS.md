@@ -11,12 +11,13 @@ This file is the single source of truth for agents.
 
 ## Read next
 
-| Document                                                  | Read it when                                                                                                                                                                                                                                    |
-| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [CONTEXT.md](CONTEXT.md)                                  | Always, before touching the code. Defines the project's words (app, service, interface, reference, property, package intl) and the synonyms to avoid.                                                                                           |
-| `src/packages/<name>/README.md`                           | Changing a package's public API or behavior. The README is published on npm, so it changes with the code.                                                                                                                                       |
-| `docs/` in https://github.com/open-pioneer/trails-starter | The user manual. `reference/Package.md` for `build.config.mjs`, `reference/Services.md` for services, `internals/` for the service layer, the React integration and the build process. Fetch it from GitHub; it is not part of this repository. |
-| `docs/agents/`                                            | Running one of the engineering skills. See [Agent skills](#agent-skills).                                                                                                                                                                       |
+| Document                                         | Read it when                                                                                                                                                        |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [CONTEXT.md](CONTEXT.md)                         | Always, before touching the code. Defines the project's words (app, service, interface, reference, property, package intl) and the synonyms to avoid.               |
+| `src/packages/<name>/README.md`                  | Changing a package's public API or behavior. The README is published on npm, so it changes with the code.                                                           |
+| `docs/` on https://open-pioneer.dev/trails-docs/ | The user manual. `reference/Package.md` for `build.config.mjs`, `reference/Services.md` for services. Fetch it from the website; it is not part of this repository. |
+| [`docs/internals/`](docs/internals/)             | The service layer, the React integration and the build process.                                                                                                     |
+| `docs/agents/`                                   | Running one of the engineering skills. See [Agent skills](#agent-skills).                                                                                           |
 
 ## Architecture
 
