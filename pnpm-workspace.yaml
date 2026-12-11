@@ -93,6 +93,11 @@ overrides:
   # https://github.com/advisories/GHSA-w3gc-668g-rf8f
   "cross-spawn@>=7.0.0 <7.1.1": "^7.1.1"
 
+  # pin formatjs/intl for now because of potential breaking change with type FormatNumberOptions
+  "@formatjs/intl": "6.1.5"
+  # to be removed after formatjs/intl update and release of @open-pioneer/runtime
+  "@formatjs/fast-memoize": 3.1.7
+
 allowUnusedPatches: true
 patchedDependencies:
   # Currently needed to disable optimization of @open-pioneer/runtime during dev mode.
