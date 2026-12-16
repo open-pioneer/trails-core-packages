@@ -245,6 +245,52 @@ it("switches active items if the active item is disabled", async () => {
     });
 });
 
+it("switches to a sibling that is enabled in the same render as the active item is disabled", async () => {
+    const { rerender } = render(<SimpleList disabledValues={["b"]} />, {
+        wrapper: TestWrapper
+    });
+
+    const list = await screen.findByRole("toolbar");
+    const items = Array.from(list.querySelectorAll("li"));
+    expect(getTabIndices(items)).toEqual([0, -1, -1]);
+
+    rerender(<SimpleList disabledValues={["a"]} />);
+    await waitFor(() => {
+        expect(getTabIndices(items)).toEqual([-1, 0, -1]);
+    });
+});
+
+it("moves focus to a sibling that is enabled in the same render as the focused item is disabled", async () => {
+    const { rerender } = render(<SimpleList disabledValues={["b"]} />, {
+        wrapper: TestWrapper
+    });
+
+    const list = await screen.findByRole("toolbar");
+    const items = Array.from(list.querySelectorAll("li"));
+    items[0]!.focus();
+    expect(items[0]).toHaveFocus();
+
+    rerender(<SimpleList disabledValues={["a"]} />);
+    await waitFor(() => {
+        expect(getTabIndices(items)).toEqual([-1, 0, -1]);
+        expect(items[1]).toHaveFocus();
+    });
+});
+
+it("switches to a sibling that is enabled in the same render as the active item is unmounted", async () => {
+    const { rerender } = render(<SimpleList disabledValues={["b"]} />, {
+        wrapper: TestWrapper
+    });
+
+    const list = await screen.findByRole("toolbar");
+    expect(getTabIndices(Array.from(list.querySelectorAll("li")))).toEqual([0, -1, -1]);
+
+    rerender(<SimpleList values={["b", "c"]} />);
+    await waitFor(() => {
+        expect(getTabIndices(Array.from(list.querySelectorAll("li")))).toEqual([0, -1]);
+    });
+});
+
 it("switches active items if the active item is hidden/unmounted", async () => {
     const { rerender } = render(<SimpleList />, {
         wrapper: TestWrapper

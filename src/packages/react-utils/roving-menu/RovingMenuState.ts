@@ -79,6 +79,9 @@ export class InternalMenuState {
     // Value of the currently active item
     #current = reactive<string | undefined>();
 
+    // Fallback search of the active item that is waiting for the end of the current commit
+    #pendingUnmount: { value: string; hadFocus: boolean; index: number } | undefined;
+
     readonly menuId: string;
     readonly orientation: "horizontal" | "vertical";
     readonly wrap: boolean;
@@ -177,13 +180,23 @@ export class InternalMenuState {
      * Also used to handle the case when an item becomes disabled while focused.
      *
      * This will move the active value to another item to ensure that one item is focusable.
+     *
+     * The search is deferred to a microtask because React calls this during the mutation phase,
+     * when the DOM of later siblings is not yet up to date.
      */
     onItemUnmount(value: string, hadFocus: boolean): void {
         if (!this.isActive(value)) {
             return;
         }
 
-        this.#navigateToNextFocusableItem(value, hadFocus);
+        if (this.#pendingUnmount) {
+            this.#pendingUnmount.hadFocus ||= hadFocus;
+            return;
+        }
+        // The item may be gone when the search runs, its old position keeps the fallback close to it
+        const index = findItemIndex(getMenuItems(this.#menuRef, this.menuId, true, false), value);
+        this.#pendingUnmount = { value, hadFocus, index };
+        queueMicrotask(() => this.#resolvePendingUnmount());
     }
 
     /**
@@ -197,13 +210,34 @@ export class InternalMenuState {
         this.#activateItem(value);
     }
 
-    #navigateToNextFocusableItem(disabledValue: string, hadFocus: boolean): void {
+    #resolvePendingUnmount(): void {
+        const pending = this.#pendingUnmount;
+        this.#pendingUnmount = undefined;
+        if (!pending || this.#currentValue !== pending.value) {
+            return; // Another item was activated in the meantime
+        }
+        if (getMenuItem(this.#menuRef, this.menuId, pending.value)) {
+            return; // Item is enabled again
+        }
+
+        this.#navigateToNextFocusableItem(pending.value, pending.hadFocus, pending.index);
+    }
+
+    #navigateToNextFocusableItem(disabledValue: string, hadFocus: boolean, oldIndex: number): void {
         const items = getMenuItems(this.#menuRef, this.menuId, true, false);
         const disabledIndex = findItemIndex(items, disabledValue);
 
         let target;
         if (disabledIndex === -1) {
-            target = getFocusTarget(items, -1, "home", false);
+            if (oldIndex === -1) {
+                target = getFocusTarget(items, -1, "home", false);
+            } else {
+                // Item was removed: its old position separates "forward" from "backward"
+                const index = Math.min(oldIndex, items.length);
+                target =
+                    getFocusTarget(items, index - 1, "forward", false) ??
+                    getFocusTarget(items, index, "backward", false);
+            }
         } else {
             // Attempt to move focus to something sensible
             target =
