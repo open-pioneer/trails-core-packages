@@ -13,7 +13,7 @@ catalog:
   "@conterra/reactivity-events": ^0.8.9
   "@emotion/cache": ^11.14.0
   "@emotion/react": ^11.14.0
-  "@formatjs/intl": ^6.2.1
+  "@formatjs/intl": ^6.2.3
   "@formatjs/intl-localematcher": ^0.10.4
   keycloak-js: ^26.2.5
   react-dom: ^19.3.1
@@ -22,7 +22,7 @@ catalog:
 
   # Samples only
   react-json-view: ^1.21.3
-  shiki: ^4.6.1
+  shiki: ^4.8.2
 
   # Devtools
   "@changesets/cli": ^2.31.1
@@ -34,30 +34,30 @@ catalog:
   "@testing-library/dom": ^10.4.2
   "@testing-library/jest-dom": ^7.0.1
   "@testing-library/react": ^16.3.3
-  "@testing-library/user-event": ^14.6.14
-  "@types/node": ^24.19.4
-  "@types/react": ^19.3.3
+  "@testing-library/user-event": ^14.6.15
+  "@types/node": ^24.19.5
+  "@types/react": ^19.3.4
   "@types/react-dom": ^19.3.0
-  "@vitejs/plugin-react": "^6.3.1"
+  "@vitejs/plugin-react": "^6.4.0"
   "@vitest/browser-playwright": ^5.1.2
   "@vitest/browser-preview": ^5.1.2
   "@tony.ganchev/eslint-plugin-header": ^3.4.4
-  fast-equals: ^6.4.3
+  fast-equals: ^6.4.4
   fast-glob: ^3.3.3
   happy-dom: ^21.0.4
   husky: ^9.1.7
-  lint-staged: ^17.7.0
-  oxlint: ^1.97.0
-  playwright: ^1.65.2
+  lint-staged: ^17.7.1
+  oxlint: ^1.99.0
+  playwright: ^1.66.1
   oxfmt: ^0.78.0
   resize-observer-polyfill: ^1.5.1
-  rimraf: ^6.1.4
-  sass: ^1.108.2
-  tsx: ^4.23.15
+  rimraf: ^6.1.6
+  sass: ^1.109.0
+  tsx: ^4.23.16
   typedoc: ^0.28.20
   typescript: ^6.0.3
   vitest-browser-react: ^2.3.0
-  vite: ^8.4.1
+  vite: ^8.4.5
   vitest: ^5.1.2
   zx: ^8.8.5
 
